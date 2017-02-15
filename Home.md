@@ -167,3 +167,17 @@ ng.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
   </graph>
 </graphml>
 ```
+Such graphml file can then be further processed for example via Python:
+
+```
+from pygraphml import Graph
+from pygraphml import GraphMLParser
+
+parser = GraphMLParser()
+g = parser.parse( 'graph.xml' )
+
+for node in g.nodes():
+    print( "The file %s includes: " % node['key1'] )
+    for child in node.children():
+        print( " -> %s " % child['key1'] )
+```
